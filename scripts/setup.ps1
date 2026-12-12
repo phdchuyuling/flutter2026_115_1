@@ -106,7 +106,9 @@ try {
         $stage = Join-Path $temp 'vscode'
         Get-CheckedFile $release.url $archive $release.sha256hash
         Write-Host 'Extracting VS Code...'
-        Expand-Archive -LiteralPath $archive -DestinationPath $stage
+        New-Item -ItemType Directory -Path $stage | Out-Null
+        & tar.exe -xf $archive -C $stage
+        Assert-Success 'VS Code extraction'
         if (-not (Test-Path (Join-Path $stage 'Code.exe'))) {
             throw 'VS Code archive does not contain Code.exe.'
         }
