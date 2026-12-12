@@ -56,11 +56,15 @@ try {
             throw "Git extraction did not create the expected files in $stage."
         }
         Write-Host 'Initializing PortableGit...'
-        & $postInstall
+        # The original script deletes itself; run a copy so cmd can finish reading it.
+        $postInstallRunner = Join-Path $stage 'run-post-install.bat'
+        Copy-Item -LiteralPath $postInstall -Destination $postInstallRunner
+        & $postInstallRunner
         Assert-Success 'PortableGit initialization'
         if (Test-Path $postInstall) {
             throw 'PortableGit initialization did not finish.'
         }
+        Remove-Item -LiteralPath $postInstallRunner
         & (Join-Path $stage 'cmd\git.exe') --version
         Assert-Success 'PortableGit check'
         Move-Item -LiteralPath $stage -Destination $git
