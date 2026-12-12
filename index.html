@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef7fc">
+  <meta name="description" content="宏國德霖科技大學 BMI 健康指數計算器，提供成人 BMI 分類與健康體重範圍參考。">
+  <title>宏國德霖科技大學｜BMI 健康指數計算器</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- 校徽以背景浮水印呈現；CSS 使用原始長寬比例，不遮蔽主要內容。 -->
+  <img class="watermark" src="images/hdut-logo.png" alt="" aria-hidden="true">
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="school-mark">
+        <img src="images/hdut-logo.png" alt="宏國德霖科技大學校徽">
+      </div>
+      <p class="eyebrow">健康管理・從了解自己開始</p>
+      <h1>
+        <span class="school-name">宏國德霖科技大學</span>
+        <span class="main-title">BMI 健康指數計算器</span>
+      </h1>
+      <p class="english-title">Body Mass Index Calculator</p>
+    </header>
+
+    <main>
+      <section class="calculator" aria-label="BMI 計算工具">
+        <div class="input-panel">
+          <div class="section-heading">
+            <span class="step-number" aria-hidden="true">01</span>
+            <div>
+              <h2>輸入身體數據</h2>
+              <p>請使用目前的身高與體重</p>
+            </div>
+          </div>
+
+          <form id="bmi-form" novalidate>
+            <div class="field-group">
+              <label for="height">身高 <span>HEIGHT</span></label>
+              <div class="input-wrap">
+                <input id="height" name="height" type="number" inputmode="decimal" min="1" step="any" placeholder="例如 165" autocomplete="off" required>
+                <span class="unit">cm</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="weight">體重 <span>WEIGHT</span></label>
+              <div class="input-wrap">
+                <input id="weight" name="weight" type="number" inputmode="decimal" min="1" step="any" placeholder="例如 58" autocomplete="off" required>
+                <span class="unit">kg</span>
+              </div>
+            </div>
+
+            <p class="form-message" id="form-message" aria-live="polite" role="status"></p>
+
+            <div class="button-row">
+              <button class="button button-primary" type="submit">
+                <span>計算 BMI</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="button button-secondary" id="reset-button" type="reset">重新設定</button>
+            </div>
+          </form>
+
+          <p class="formula-note"><span aria-hidden="true">i</span> BMI = 體重（kg）÷ 身高（m）²</p>
+        </div>
+
+        <section class="result-panel" id="result-panel" aria-labelledby="result-heading" aria-live="polite">
+          <div class="section-heading result-heading">
+            <span class="step-number" aria-hidden="true">02</span>
+            <div>
+              <h2 id="result-heading">計算結果</h2>
+              <p id="result-caption">完成資料輸入後查看分析</p>
+            </div>
+          </div>
+
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 300 184" role="img" aria-labelledby="gauge-title gauge-description">
+              <title id="gauge-title">BMI 半圓形健康指標</title>
+              <desc id="gauge-description">以色帶呈現體位區間，指針依計算出的 BMI 移動。</desc>
+              <path class="gauge-track" d="M 34 150 A 116 116 0 0 1 266 150"></path>
+              <path class="gauge-segment segment-underweight" data-segment="underweight"></path>
+              <path class="gauge-segment segment-healthy" data-segment="healthy"></path>
+              <path class="gauge-segment segment-overweight" data-segment="overweight"></path>
+              <path class="gauge-segment segment-obesity" data-segment="obesity"></path>
+              <text class="gauge-endpoint" x="22" y="174">10</text>
+              <text class="gauge-endpoint" x="278" y="174" text-anchor="end">40+</text>
+              <g class="needle" id="needle" aria-hidden="true">
+                <line x1="150" y1="150" x2="150" y2="66"></line>
+                <circle cx="150" cy="150" r="8"></circle>
+              </g>
+            </svg>
+            <div class="bmi-reading">
+              <span class="bmi-value" id="bmi-value">--.-</span>
+              <span class="bmi-unit">BMI</span>
+            </div>
+          </div>
+
+          <div class="classification" id="classification" data-state="empty">
+            <span class="classification-dot" aria-hidden="true"></span>
+            <span id="classification-text">等待計算</span>
+          </div>
+          <p class="health-message" id="health-message">填入身高與體重，查看成人 BMI 參考結果。</p>
+
+          <div class="healthy-range">
+            <div>
+              <span class="range-label">此身高的健康體重範圍</span>
+              <span class="range-caption">依 BMI 18.5 至未滿 24 計算</span>
+            </div>
+            <strong id="healthy-range-value">-- <small>kg</small></strong>
+          </div>
+        </section>
+
+        <div class="legend" aria-label="成人 BMI 體位分類標準">
+          <div class="legend-item"><span class="legend-swatch swatch-underweight"></span><span>過輕 <b>&lt;18.5</b></span></div>
+          <div class="legend-item"><span class="legend-swatch swatch-healthy"></span><span>健康 <b>18.5–&lt;24</b></span></div>
+          <div class="legend-item"><span class="legend-swatch swatch-overweight"></span><span>過重 <b>24–&lt;27</b></span></div>
+          <div class="legend-item"><span class="legend-swatch swatch-obesity"></span><span>肥胖 <b>≥27</b></span></div>
+        </div>
+
+        <p class="disclaimer">本計算結果僅供成人健康管理參考，不能取代醫療診斷或專業建議。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>宏國德霖科技大學｜資訊工程系</p>
+      <p>BMI 健康指數計算器｜課程實作專題</p>
+      <p class="designer">Designed by Charles</p>
+    </footer>
+  </div>
+</body>
+</html>
