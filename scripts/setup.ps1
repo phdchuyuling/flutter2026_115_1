@@ -43,14 +43,26 @@ try {
     $git = Join-Path $tools 'git'
     if (Assert-AvailableTarget $git 'cmd\git.exe') {
         $archive = Join-Path $temp 'git.exe'
+        $extractor = Join-Path $temp '7zr.exe'
         $stage = Join-Path $temp 'git'
         Get-CheckedFile 'https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe' $archive '61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391'
+        Get-CheckedFile 'https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe' $extractor 'e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc'
         Write-Host 'Extracting Git...'
-        $installArg = '-InstallPath="{0}"' -f $stage.Replace('\', '\\')
-        $process = Start-Process -FilePath $archive -ArgumentList @('-y', '-gm2', $installArg) -Wait -PassThru
-        if ($process.ExitCode -ne 0 -or -not (Test-Path (Join-Path $stage 'cmd\git.exe'))) {
-            throw "Git extraction failed with exit code $($process.ExitCode)"
+        & $extractor x -t7z $archive "-o`"$stage`"" -y | Out-Host
+        Assert-Success 'Git extraction'
+        $postInstall = Join-Path $stage 'post-install.bat'
+        if (-not (Test-Path (Join-Path $stage 'cmd\git.exe') -PathType Leaf) -or
+            -not (Test-Path $postInstall -PathType Leaf)) {
+            throw "Git extraction did not create the expected files in $stage."
         }
+        Write-Host 'Initializing PortableGit...'
+        & $postInstall
+        Assert-Success 'PortableGit initialization'
+        if (Test-Path $postInstall) {
+            throw 'PortableGit initialization did not finish.'
+        }
+        & (Join-Path $stage 'cmd\git.exe') --version
+        Assert-Success 'PortableGit check'
         Move-Item -LiteralPath $stage -Destination $git
     }
 

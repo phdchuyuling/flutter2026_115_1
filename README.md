@@ -48,6 +48,6 @@
 
 ## 工具與搬移
 
-`PortableDev-tools` 包含可攜式 VS Code、Flutter 3.50.1、Git for Windows 2.56.1.2 與 python-build-standalone 3.13.18（以 `python -m pip` 使用 pip）；VS Code 與擴充功能於首次建置時下載當時的穩定版本。工具壓縮檔會檢查 SHA-256，擴充功能由 VS Code 市集安裝。建置可能需要數十分鐘，時間依網路速度而定。
+`PortableDev-tools` 包含可攜式 VS Code、Flutter 3.50.1、PortableGit 2.56.1.2 與 python-build-standalone 3.13.18（以 `python -m pip` 使用 pip）；VS Code 與擴充功能於首次建置時下載當時的穩定版本。建置時會暫時下載 7-Zip 命令列工具來解壓並初始化 PortableGit；下載的工具檔案會檢查 SHA-256，擴充功能由 VS Code 市集安裝。建置可能需要數十分鐘，時間依網路速度而定。
 
 請保持專案資料夾與 `PortableDev-tools` 同一層。搬移後從專案重新執行 `Start-VSCode.bat`，並在終端機執行 `flutter pub get` 更新套件路徑；此步驟可能需要網路。請勿把工具、`.dart_tool`、建置產物、帳號憑證或個人資料提交至 GitHub。

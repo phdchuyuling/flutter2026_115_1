@@ -1,0 +1,22 @@
+name: Portable setup check
+on:
+  push:
+    branches:
+      - fix-portable-git-setup
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run setup from a path with spaces
+        shell: powershell
+        run: |
+          $project = Join-Path $env:RUNNER_TEMP 'portable test\project'
+          New-Item -ItemType Directory -Force -Path $project | Out-Null
+          Copy-Item -Path "$env:GITHUB_WORKSPACE\*" -Destination $project -Recurse -Force
+          & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$project\scripts\setup.ps1"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & (Join-Path $project '..\PortableDev-tools\git\cmd\git.exe') --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
