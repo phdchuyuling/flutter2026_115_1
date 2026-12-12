@@ -4,6 +4,14 @@
 
 這個儲存庫包含 BMI 範例與 Windows x64 的環境建置腳本。工具會下載到專案**同一層**的 `PortableDev-tools` 資料夾，不會上傳到 GitHub；將整個資料夾連同專案移到另一台相容的 Windows 電腦即可使用。VS Code 的設定與擴充功能也存放於該工具資料夾。
 
+## BMI 靜態網頁
+
+專案根目錄的 `index.html` 是可攜式 BMI 計算器，使用原生 HTML、CSS 與 JavaScript，不需安裝套件或啟動伺服器。可直接開啟 `index.html`，也可將儲存庫發布到 GitHub Pages。`styles.css` 管理頁面樣式、`app.js` 管理計算與互動；官方校徽位於 `images/hdut-logo.png`。
+
+成人 BMI 分類依[衛生福利部國民健康署成人健康體位標準](https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9737)：BMI < 18.5 為體重過輕、18.5 至未滿 24 為健康體重、24 至未滿 27 為體重過重、27 以上為肥胖。校徽取自[宏國德霖科技大學官方網站](https://www.hdut.edu.tw/)。
+
+原有 Flutter 網頁範例仍保留在 `lib/main.dart` 與 `web/index.html`，可依原課程方式執行 Flutter 專案。
+
 ## 需求
 
 - Windows 10 或 11，x64；約 15 GB 可用空間，首次下載需要網路。
