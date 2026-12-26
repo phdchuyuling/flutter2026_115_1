@@ -1,5 +1,9 @@
 # Flutter 網頁課程：Windows 可攜式開發環境
 
+課程作業提交
+姓名：賴承遠
+日期：2026/12/12
+
 **本課程只做網頁版。**學生下載並解壓專案 ZIP 後，先執行 `Setup.bat`，再執行 `Start-VSCode.bat`；需自行安裝 Chrome 或 Edge。
 
 這個儲存庫包含 BMI 範例與 Windows x64 的環境建置腳本。工具會下載到專案**同一層**的 `PortableDev-tools` 資料夾，不會上傳到 GitHub；將整個資料夾連同專案移到另一台相容的 Windows 電腦即可使用。VS Code 的設定與擴充功能也存放於該工具資料夾。
