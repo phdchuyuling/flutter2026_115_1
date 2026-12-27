@@ -45,7 +45,7 @@ class _BMIScreenState extends State<BMIScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("BMI 計算器")),
+      appBar: AppBar(title: const Text("我的 BMI 計算器")),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
